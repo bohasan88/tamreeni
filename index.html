@@ -164,6 +164,16 @@ tr.done .ck{background:var(--good);border-color:var(--good);color:#fff}tr.done .
 tr.done input{background:transparent;border-color:transparent}
 tr.done .n{color:var(--good)}
 .addset{width:100%;margin-top:6px}
+.ezt.on{color:var(--acc)}
+.ez .ezc{padding:16px}.ezh{display:flex;gap:12px;align-items:center}.ezh .thumb{width:64px;height:64px;flex:none;border-radius:14px;overflow:hidden;background:#fff}.ezh .thumb img{width:100%;height:100%;object-fit:cover}.ezh .sp{display:flex;flex-direction:column;gap:4px;min-width:0}.ezh b{font:700 24px/1.1 "Barlow Condensed",sans-serif}
+.ezin{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.ezin .lbl{text-align:center;margin:0 0 6px}
+.ezst{display:flex;align-items:stretch;gap:6px}.ezst button{width:46px;flex:none;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-size:24px;font-weight:700}.ezst input{text-align:center;font:700 30px "Barlow Condensed",sans-serif;padding:10px 2px;min-width:0}
+.ezok{width:100%;margin-top:14px;min-height:62px;font-size:19px}
+.ezsets{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.ezsets button{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:64px;padding:8px 10px;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-size:13px}.ezsets button b{font-size:12px;color:var(--mute)}.ezsets button.d{border-color:#3ecf8e;color:#3ecf8e}.ezsets button.cur{border:2px solid var(--acc)}
+.pfr{display:flex;flex-wrap:wrap;gap:8px}.pfc.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.plist{display:grid;gap:10px;margin-top:16px}.pcard{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:start;padding:14px 16px;width:100%}.pcard.rec{border:2px solid var(--acc)}.prec{font-size:12px;font-weight:700;color:var(--acc2)}.pn{font:700 22px "Barlow Condensed",sans-serif}.par{font-size:14px}.pmeta{font-size:12px;color:var(--mute)}
+.pday h3{display:flex;justify-content:space-between;align-items:center;gap:8px}.pex{display:flex;align-items:center;gap:10px;width:100%;padding:6px 0;border-bottom:1px solid var(--line);text-align:start}.pex:last-child{border:0}.pth{width:42px;height:42px;flex:none;border-radius:10px;overflow:hidden;background:#fff}.pth img{width:100%;height:100%;object-fit:cover}.pex .sp{font-size:14px;font-weight:600}.pex .prr{font-size:13px;color:var(--mute);white-space:nowrap}
+.pmus{display:flex;flex-wrap:wrap;gap:6px}.pmus span{background:var(--card2);border-radius:99px;padding:4px 10px;font-size:12px}
 .shcta{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:var(--card2);border:1px solid var(--acc);border-radius:16px;padding:14px;margin:4px 0 6px}
 .shcta .ic{font-size:24px}.shcta .sp{display:flex;flex-direction:column;gap:2px}.shcta b{font-size:16px}.shcta .ar2{font-size:24px;color:var(--mute)}
 .shlink{background:var(--card2);border-radius:12px;padding:12px 14px;font-weight:600;font-size:15px;text-align:center;word-break:break-all}
@@ -849,6 +859,7 @@ function vTrain(){
   return ph("التدريب",`<button class="iconbtn" data-act="settings" aria-label="الإعدادات">${IC.gear}</button>`)+`<div class="wrap">
   ${S.active?`<button class="card quick" data-act="resume" style="border-color:var(--acc)"><span class="ic">${IC.bolt}</span><span class="sp"><b>${AR("استئناف")} <bdi dir="ltr">${esc(S.active.title)}</bdi></b><br><span class="small mute">${AR("تمرينك ما زال قيد التنفيذ")}</span></span></button>`:
   `<button class="card quick" data-act="start-empty"><span class="ic">${IC.plus}</span><span class="sp"><b>${AR("ابدأ تمرينًا فارغًا")}</b><br><span class="small mute">${AR("اختر التمارين أثناء التدريب")}</span></span></button>`}
+  <button class="card quick" data-act="programs"><span class="ic" style="font-size:22px">📚</span><span class="sp"><b>${AR("برامج جاهزة")}</b><br><span class="small mute">${AR("جداول مبنية على الأبحاث حسب مستواك وأيامك")}</span></span></button>
   <div class="sec"><button class="rtname" data-act="rt-name" aria-label="Rename this section"><h2>${S.settings.rtitle?esc(S.settings.rtitle):AR("روتيناتي")}</h2><span aria-hidden="true">✎</span></button></div>
   <div class="rlist">
     <button class="rrow" data-act="r-new"><span class="rtile add">${IC.plus.replace("<svg",'<svg width="30" height="30"')}</span><span class="rb"><b>${AR("إضافة روتين")}</b></span></button>
@@ -964,10 +975,10 @@ function drawLogo(x,X,Y,S){const k=S/256;x.save();x.translate(X,Y);x.scale(k,k);
 (()=>{const sp=document.getElementById("splash");if(!sp)return;setTimeout(()=>sp.classList.add("out"),2600);setTimeout(()=>sp.remove(),3300)})();
 function vLogger(){
   const a=S.active;
-  return`<div class="lhead"><div class="wrap"><button class="iconbtn" data-act="go-home" aria-label="Minimise workout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><textarea id="atitle" rows="1" enterkeyhint="done" aria-label="Workout name">${esc(a.title)}</textarea><button class="iconbtn" data-act="focus" aria-label="Focus mode" title="Focus mode" style="${S.settings.focus?"color:var(--acc)":""}">${S.settings.focus?"◉":"◎"}</button><button class="hrest" id="hrest" data-act="hrest" aria-label="Rest timer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg><span id="hrt">0:00</span></button><span class="clock${a.pat?" paused":""}" id="elapsed">${clk(aEl(a)/1000)}</span><button class="btn p sm" data-act="finish">${AR("إنهاء")}</button></div><div class="prog pseg" id="aprog">${progSegs()}</div></div>
-  <div class="wrap${S.settings.focus?" focusm":""}" id="logger">${a.pat?`<div class="card pzb"><div><b>${AR("⏸ التمرين متوقف مؤقتًا")}</b><span class="small mute" dir="rtl">توقّف المؤقت. خذ وقتك وعُد متى كنت مستعدًا.</span></div><button class="btn big p" data-act="wresume">▶ ${AR("استئناف التمرين")}</button></div>`:""}${S.settings.focus&&a.exercises.length?(()=>{const A=a.exercises;if(!A.some(e=>e.o)){const k=Math.max(0,A.findIndex(e=>e.sets.some(s=>!s.done)));A[k].o=true}const c=A.findIndex(e=>e.o);return`<div class="fnav"><button class="btn" data-act="fnav" data-d="-1" ${c<=0?"disabled":""}>‹ ${AR("السابق")}</button><b>${c+1} / ${A.length}</b><button class="btn" data-act="fnav" data-d="1" ${c>=A.length-1?"disabled":""}>${AR("التالي")} ›</button></div>`})():""}${a.exercises.length?`<div class="card wst"><div><span>${AR("المدة")}</span><b id="wsd" class="acc${a.pat?" paused":""}">${clk(aEl(a)/1000)}</b><button class="pzbtn${a.pat?" on":""}" data-act="${a.pat?"wresume":"wpause"}">${a.pat?"▶ "+AR("استئناف"):"⏸ "+AR("إيقاف مؤقت")}</button></div><div><span>${AR("الحجم")}</span><b id="wsv">${kg(aVol())}</b></div><div><span>${AR("الجولات")}</span><b id="wss">${aSets()}</b></div></div>`:""}${a.exercises.map((ex,i)=>exCard(ex,i)).join("")||`<div class="empty">${AR("أضف أول تمرين لتبدأ.")}</div>`}
+  return`<div class="lhead"><div class="wrap"><button class="iconbtn" data-act="go-home" aria-label="Minimise workout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><textarea id="atitle" rows="1" enterkeyhint="done" aria-label="Workout name">${esc(a.title)}</textarea><button class="iconbtn ezt${S.settings.easy?" on":""}" data-act="easy" aria-label="Easy mode" title="الوضع السهل"><svg viewBox="0 0 24 24" width="22" height="22" fill="${S.settings.easy?"currentColor":"none"}" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></button><button class="iconbtn" data-act="focus" aria-label="Focus mode" title="Focus mode" style="${S.settings.focus?"color:var(--acc)":""}">${S.settings.focus?"◉":"◎"}</button><button class="hrest" id="hrest" data-act="hrest" aria-label="Rest timer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg><span id="hrt">0:00</span></button><span class="clock${a.pat?" paused":""}" id="elapsed">${clk(aEl(a)/1000)}</span><button class="btn p sm" data-act="finish">${AR("إنهاء")}</button></div><div class="prog pseg" id="aprog">${progSegs()}</div></div>
+  <div class="wrap${S.settings.focus?" focusm":""}" id="logger">${S.settings.easy&&a.exercises.length?`${a.pat?`<div class="card pzb"><div><b>${AR("⏸ التمرين متوقف مؤقتًا")}</b></div><button class="btn big p" data-act="wresume">▶ ${AR("استئناف التمرين")}</button></div>`:""}${vEasy(a)}</div>`:`${a.pat?`<div class="card pzb"><div><b>${AR("⏸ التمرين متوقف مؤقتًا")}</b><span class="small mute" dir="rtl">توقّف المؤقت. خذ وقتك وعُد متى كنت مستعدًا.</span></div><button class="btn big p" data-act="wresume">▶ ${AR("استئناف التمرين")}</button></div>`:""}${S.settings.focus&&a.exercises.length?(()=>{const A=a.exercises;if(!A.some(e=>e.o)){const k=Math.max(0,A.findIndex(e=>e.sets.some(s=>!s.done)));A[k].o=true}const c=A.findIndex(e=>e.o);return`<div class="fnav"><button class="btn" data-act="fnav" data-d="-1" ${c<=0?"disabled":""}>‹ ${AR("السابق")}</button><b>${c+1} / ${A.length}</b><button class="btn" data-act="fnav" data-d="1" ${c>=A.length-1?"disabled":""}>${AR("التالي")} ›</button></div>`})():""}${a.exercises.length?`<div class="card wst"><div><span>${AR("المدة")}</span><b id="wsd" class="acc${a.pat?" paused":""}">${clk(aEl(a)/1000)}</b><button class="pzbtn${a.pat?" on":""}" data-act="${a.pat?"wresume":"wpause"}">${a.pat?"▶ "+AR("استئناف"):"⏸ "+AR("إيقاف مؤقت")}</button></div><div><span>${AR("الحجم")}</span><b id="wsv">${kg(aVol())}</b></div><div><span>${AR("الجولات")}</span><b id="wss">${aSets()}</b></div></div>`:""}${a.exercises.map((ex,i)=>exCard(ex,i)).join("")||`<div class="empty">${AR("أضف أول تمرين لتبدأ.")}</div>`}
   <button class="btn big p" data-act="add-ex" style="margin:16px 0 10px">${IC.plus.replace("<svg",'<svg width="20" height="20"')} ${AR("إضافة تمارين")}</button>
-  <button class="btn big danger" data-act="discard">${AR("إلغاء التمرين")}</button></div>`;
+  <button class="btn big danger" data-act="discard">${AR("إلغاء التمرين")}</button></div>`}`;
 }
 function aVol(){let v=0;for(const e of S.active?.exercises||[])if(!isCardio(e.name))for(const s of e.sets)if(s.done)v+=(num(s.w)||0)*(num(s.r)||0);return v}
 function aSets(){return(S.active?.exercises||[]).reduce((n,e)=>n+e.sets.filter(s=>s.done).length,0)}
@@ -2327,6 +2338,110 @@ function plates(t0,b0){
     <p style="text-align:center;font-weight:600">${out.length?AR((bw?"على كل جانب: ":"الحمل: ")+LB(out.map(fw).join(" + ")+" kg")):AR("البار فقط")}</p>${side>0.01?`<p class="small mute" style="text-align:center">${AR(`لا يمكن تكوين ${LB(fw(Math.round(side*100)/100)+" kg")} لكل جانب بالأقراص القياسية.`)}</p>`:""}`};
   el.addEventListener("input",calc);el.addEventListener("change",e=>{if(e.target.id==="pbw"){S.settings.bar=+e.target.value;put("meta/settings",clone(S.settings))}calc()});calc();
 }
+/* ---------- ready programs ---------- */
+const PE=(n,s,lo,hi,rest)=>({n,s,lo,hi,rest});
+const PDAY={
+ FBA:["Full Body A",[PE("Back Squat",3,6,10,150),PE("Barbell Bench Press",3,6,10,150),PE("Lat Pulldown",3,8,12,120),PE("Romanian Deadlift",3,8,12,120),PE("Dumbbell Lateral Raise",2,12,15,60),PE("Cable Crunch",2,10,15,60)]],
+ FBB:["Full Body B",[PE("Leg Press",3,10,15,120),PE("Dumbbell Shoulder Press",3,8,12,120),PE("Seated Cable Row",3,8,12,120),PE("Dumbbell Incline Bench Press",3,8,12,120),PE("Lever Lying Leg Curl",2,10,15,75),PE("Dumbbell Curl",2,10,15,60),PE("Triceps Pushdown",2,10,15,60)]],
+ FBC:["Full Body C",[PE("Hack Squat",3,8,12,150),PE("Lever Chest Press",3,8,12,120),PE("Dumbbell One Arm Row",3,8,12,90),PE("Hip Thrust",3,8,12,120),PE("Face Pull",2,12,15,60),PE("Standing Calf Raise",3,10,15,60),PE("Hanging Leg Raise",2,10,15,60)]],
+ UA:["Upper A",[PE("Barbell Bench Press",4,6,8,150),PE("Barbell Row",4,6,10,150),PE("Dumbbell Shoulder Press",3,8,12,120),PE("Lat Pulldown",3,8,12,120),PE("EZ Bar Curl",3,10,12,75),PE("EZ Bar Skull Crusher",3,10,12,75)]],
+ LA:["Lower A",[PE("Back Squat",4,6,8,180),PE("Romanian Deadlift",3,8,10,150),PE("Leg Press",3,10,12,120),PE("Lever Seated Leg Curl",3,10,15,90),PE("Standing Calf Raise",4,8,12,60),PE("Cable Crunch",3,10,15,60)]],
+ UB:["Upper B",[PE("Dumbbell Incline Bench Press",4,8,10,120),PE("Neutral-Grip Lat Pulldown",4,8,10,120),PE("Seated Cable Row",3,10,12,90),PE("Pec Deck",3,12,15,75),PE("Cable Lateral Raise",3,12,15,60),PE("Dumbbell Hammer Curl",3,10,12,60),PE("Rope Pushdown",3,10,12,60)]],
+ LB:["Lower B",[PE("Hack Squat",4,8,10,150),PE("Hip Thrust",3,8,12,120),PE("Bulgarian Split Squat",3,8,12,90),PE("Lever Lying Leg Curl",3,10,15,75),PE("Lever Leg Extension",3,12,15,75),PE("Seated Calf Raise",4,10,15,60)]],
+ PA:["Push A",[PE("Barbell Bench Press",4,6,8,150),PE("Dumbbell Shoulder Press",3,8,10,120),PE("Dumbbell Incline Bench Press",3,8,12,120),PE("Dumbbell Lateral Raise",3,12,15,60),PE("Triceps Pushdown",3,10,12,60),PE("Cable Overhead Tricep Extension (Straight Bar)",3,10,12,60)]],
+ PLA:["Pull A",[PE("Barbell Row",4,6,8,150),PE("Lat Pulldown",3,8,12,120),PE("Seated Cable Row",3,10,12,90),PE("Face Pull",3,12,15,60),PE("EZ Bar Curl",3,8,12,75),PE("Dumbbell Hammer Curl",3,10,12,60)]],
+ GA:["Legs A",[PE("Back Squat",4,6,8,180),PE("Romanian Deadlift",3,8,10,150),PE("Leg Press",3,10,12,120),PE("Lever Lying Leg Curl",3,10,15,75),PE("Standing Calf Raise",4,8,12,60),PE("Hanging Leg Raise",3,10,15,60)]],
+ PB:["Push B",[PE("Overhead Press",4,6,8,150),PE("Lever Incline Chest Press",3,8,12,120),PE("Lever Chest Press",3,10,12,90),PE("Cable Crossover",3,12,15,60),PE("Cable Lateral Raise",3,12,15,60),PE("EZ Bar Skull Crusher",3,10,12,75)]],
+ PLB:["Pull B",[PE("Neutral-Grip Lat Pulldown",4,8,10,120),PE("T-Bar Row",3,8,10,120),PE("Dumbbell One Arm Row",3,10,12,90),PE("Reverse Pec Deck",3,12,15,60),PE("Incline Dumbbell Curl",3,10,12,60),PE("Dumbbell Shrug",3,10,15,60)]],
+ GB:["Legs B",[PE("Hack Squat",4,8,10,150),PE("Hip Thrust",3,8,12,120),PE("Bulgarian Split Squat",3,8,12,90),PE("Lever Seated Leg Curl",3,10,15,75),PE("Lever Leg Extension",3,12,15,75),PE("Seated Calf Raise",4,10,15,60)]],
+ CH:["Chest",[PE("Barbell Bench Press",4,6,10,150),PE("Dumbbell Incline Bench Press",3,8,12,120),PE("Lever Chest Press",3,10,12,90),PE("Cable Crossover",3,12,15,60),PE("Pec Deck",3,12,15,60)]],
+ BK:["Back",[PE("Barbell Row",4,6,10,150),PE("Lat Pulldown",3,8,12,120),PE("Seated Cable Row",3,10,12,90),PE("Dumbbell One Arm Row",3,10,12,90),PE("45 Degree Hyperextension",3,12,15,60)]],
+ SH:["Shoulders",[PE("Overhead Press",4,6,10,150),PE("Dumbbell Lateral Raise",4,12,15,60),PE("Reverse Pec Deck",3,12,15,60),PE("Cable Lateral Raise",3,12,15,60),PE("Dumbbell Shrug",3,10,15,60)]],
+ LG:["Legs",[PE("Back Squat",4,6,10,180),PE("Leg Press",3,10,12,120),PE("Romanian Deadlift",3,8,12,120),PE("Lever Leg Extension",3,12,15,75),PE("Lever Lying Leg Curl",3,10,15,75),PE("Standing Calf Raise",4,10,15,60)]],
+ AR:["Arms",[PE("EZ Bar Curl",3,8,12,75),PE("EZ Bar Skull Crusher",3,8,12,75),PE("Incline Dumbbell Curl",3,10,12,60),PE("Triceps Pushdown",3,10,12,60),PE("Dumbbell Hammer Curl",3,10,12,60),PE("Cable Overhead Tricep Extension (Straight Bar)",3,10,12,60)]],
+ CB:["Chest & Back",[PE("Barbell Bench Press",4,6,10,150),PE("Barbell Row",4,6,10,150),PE("Dumbbell Incline Bench Press",3,8,12,120),PE("Lat Pulldown",3,8,12,120),PE("Dumbbell Fly",3,10,15,75),PE("Seated Cable Row",3,10,12,90)]],
+ SA:["Shoulders & Arms",[PE("Overhead Press",4,6,10,150),PE("Dumbbell Lateral Raise",4,12,15,60),PE("Reverse Pec Deck",3,12,15,60),PE("EZ Bar Curl",3,8,12,75),PE("EZ Bar Skull Crusher",3,8,12,75),PE("Dumbbell Hammer Curl",3,10,12,60),PE("Rope Pushdown",3,10,12,60)]]
+};
+const PROGS=[
+ {id:"fb2",n:"Full Body ×2",ar:"الجسم كامل، يومان",lv:["b","i"],d:2,days:["FBA","FBB"],sch:"يومان بينهما يومان راحة على الأقل، مثلًا: الأحد والأربعاء.",freq:"كل عضلة مرتين في الأسبوع",desc:"تمرّن كل عضلات جسمك في كل يوم، بتمرينين مختلفين (A وB). أقل وقت ممكن مع نتيجة جيدة.",who:"للمبتدئ، أو لمن وقته محدود جدًا."},
+ {id:"fb3",n:"Full Body ×3",ar:"الجسم كامل، 3 أيام",lv:["b","i"],d:3,days:["FBA","FBB","FBC"],sch:"3 أيام بينها يوم راحة، مثلًا: الأحد والثلاثاء والخميس.",freq:"كل عضلة 3 مرات في الأسبوع",desc:"كل يوم يمرّن الجسم كاملًا بتمارين مختلفة. أفضل بداية للمبتدئ لأنه يكرر الحركات الأساسية كثيرًا فتتعلمها بسرعة.",who:"الأنسب للمبتدئ، وممتاز للمتوسط الذي يتمرّن 3 أيام."},
+ {id:"ppl3",n:"Push · Pull · Legs",ar:"دفع، سحب، أرجل (3 أيام)",lv:["i","a"],d:3,days:["PA","PLA","GA"],sch:"3 أيام بينها راحة، مثلًا: الأحد (Push) والثلاثاء (Pull) والخميس (Legs).",freq:"كل عضلة مرة في الأسبوع",desc:"يوم لعضلات الدفع (الصدر، الكتف، الترايسبس)، ويوم لعضلات السحب (الظهر، البايسبس)، ويوم للأرجل. جولات أكثر لكل عضلة في اليوم الواحد.",who:"للمتوسط الذي يفضّل التركيز على عضلات أقل في كل يوم."},
+ {id:"ul4",n:"Upper / Lower",ar:"علوي، سفلي (4 أيام)",lv:["b","i","a"],d:4,days:["UA","LA","UB","LB"],sch:"4 أيام، مثلًا: الأحد (Upper A) والإثنين (Lower A) ثم راحة، والأربعاء (Upper B) والخميس (Lower B).",freq:"كل عضلة مرتين في الأسبوع",desc:"يوم للجزء العلوي ويوم للسفلي، ويتكرر كل منهما مرتين بتمارين مختلفة. توازن ممتاز بين الحجم والراحة.",who:"من أفضل الجداول للمتوسط، ومناسب للمبتدئ بعد أول شهرين."},
+ {id:"bro5",n:"Bro Split",ar:"عضلة في كل يوم (5 أيام)",lv:["i","a"],d:5,days:["CH","BK","SH","LG","AR"],sch:"5 أيام متتالية ثم يومان راحة، مثلًا: من الأحد إلى الخميس.",freq:"كل عضلة مرة في الأسبوع",desc:"يوم للصدر، ثم الظهر، ثم الكتف، ثم الأرجل، ثم الذراعين. تمرين طويل ومركّز لكل عضلة، والعضلة ترتاح أسبوعًا كاملًا.",who:"لمن يحب التركيز الكامل على عضلة واحدة في اليوم."},
+ {id:"ulppl5",n:"Upper / Lower + PPL",ar:"علوي، سفلي + دفع، سحب، أرجل (5 أيام)",lv:["i","a"],d:5,days:["UA","LA","PB","PLB","GB"],sch:"5 أيام، مثلًا: الأحد (Upper) والإثنين (Lower) ثم راحة، ثم الأربعاء والخميس والجمعة (Push، Pull، Legs).",freq:"كل عضلة مرتين في الأسبوع",desc:"يجمع بين أفضل ما في الجدولين: يومان علوي وسفلي بأوزان ثقيلة، ثم ثلاثة أيام دفع وسحب وأرجل بحجم أكبر.",who:"للمتوسط والمتقدم الذي يتمرّن 5 أيام."},
+ {id:"ppl6",n:"Push · Pull · Legs ×2",ar:"دفع، سحب، أرجل مرتين (6 أيام)",lv:["a"],d:6,days:["PA","PLA","GA","PB","PLB","GB"],sch:"6 أيام ويوم راحة، مثلًا: من السبت إلى الخميس والجمعة راحة.",freq:"كل عضلة مرتين في الأسبوع",desc:"دورة دفع وسحب وأرجل مرتين في الأسبوع بتمارين مختلفة (A وB). حجم تمرين عالٍ يحتاج نومًا وأكلًا جيدين.",who:"للمتقدم الذي يتمرّن 6 أيام."},
+ {id:"arn6",n:"Arnold Split",ar:"تقسيمة أرنولد (6 أيام)",lv:["a"],d:6,days:["CB","SA","GA"],sch:"الأيام الثلاثة مرتين في الأسبوع ثم يوم راحة، مثلًا: السبت إلى الإثنين، ثم الثلاثاء إلى الخميس.",freq:"كل عضلة مرتين في الأسبوع",desc:"الصدر مع الظهر في يوم، والكتف مع الذراعين في يوم، والأرجل في يوم، وتُكرر الدورة مرتين.",who:"للمتقدم الذي يتمرّن 6 أيام ويحب تمارين الصدر والظهر معًا."}
+];
+const PLV={b:"مبتدئ",i:"متوسط",a:"متقدم"};
+const PREC={b:{2:"fb2",3:"fb3",4:"ul4",5:"ul4",6:"ul4"},i:{2:"fb2",3:"fb3",4:"ul4",5:"ulppl5",6:"ppl6"},a:{2:"fb2",3:"fb3",4:"ul4",5:"ulppl5",6:"ppl6"}};
+let PF={lv:"",d:0};
+const pMin=k=>Math.round(PDAY[k][1].reduce((a,e)=>a+e.s*(e.rest+45),0)/60/5)*5;
+const pSets=p=>{const m={};for(const k of p.days)for(const e of PDAY[k][1]){const x=exInfo(e.n).m;m[x]=(m[x]||0)+e.s}return m};
+function progList(){
+  const rec=PF.lv&&PF.d?PREC[PF.lv][PF.d]:"";
+  const L=PROGS.filter(p=>(!PF.lv||p.lv.includes(PF.lv))&&(!PF.d||p.d===PF.d)).sort((a,b)=>(b.id===rec)-(a.id===rec));
+  const ch=(k,v,t)=>`<button class="chip pfc${PF[k]===v?" on":""}" data-act="pf" data-k="${k}" data-v="${v}">${t}</button>`;
+  const recP=rec&&PROGS.find(p=>p.id===rec);
+  return head("برامج جاهزة")+`<p class="small mute" dir="rtl" style="margin:0 0 6px">جداول تمرين مبنية على الأبحاث. اختر مستواك وعدد أيام تمرينك، ثم أضف البرنامج إلى روتيناتك بلمسة واحدة.</p>
+  <span class="lbl">${A("مستواك")}</span><div class="pfr">${ch("lv","","الكل")}${["b","i","a"].map(l=>ch("lv",l,PLV[l])).join("")}</div>
+  <span class="lbl">${A("أيام التمرين في الأسبوع")}</span><div class="pfr">${ch("d",0,"الكل")}${[2,3,4,5,6].map(d=>ch("d",d,`<bdi dir="ltr">${d}</bdi>`)).join("")}</div>
+  ${PF.lv&&PF.d&&PF.lv==="b"&&PF.d>4?`<p class="small" dir="rtl" style="color:var(--acc2);margin:10px 0 0">💡 المبتدئ تكفيه 3 إلى 4 أيام في الأسبوع؛ الراحة جزء من بناء العضلة.</p>`:""}
+  <div class="plist">${L.map(p=>`<button class="card pcard${p.id===rec?" rec":""}" data-act="pv" data-id="${p.id}">${p.id===rec?`<span class="prec">${A("⭐ الأنسب لك")}</span>`:""}<b class="pn">${esc(p.n)}</b><span class="par">${A(p.ar)}</span><span class="pmeta">${A(p.lv.map(l=>PLV[l]).join("، ")+" · "+nDA(p.d)+" · "+p.freq)}</span></button>`).join("")||`<div class="empty">${A("لا يوجد برنامج بهذه الاختيارات.")}</div>`}</div>
+  <button class="btn ghost" data-act="psci" style="width:100%;margin-top:12px">📖 ${A("على ماذا بُنيت هذه البرامج؟")}</button>`;
+}
+const nDA=n=>n===2?"يومان في الأسبوع":n+" أيام في الأسبوع";
+let PEL=null;
+function programs(){PEL=sheet(progList(),{full:true})}
+function progRefresh(){if(!PEL||!PEL.isConnected)return;const sc=PEL.scrollTop;PEL.innerHTML='<div class="grab"></div>'+progList();PEL.scrollTop=sc}
+function progView(id){const p=PROGS.find(x=>x.id===id);if(!p)return;const sets=pSets(p);
+  sheet(head(esc(p.n))+`<p class="par" style="margin:0 0 4px">${A(p.ar)}</p>
+  <div class="pmeta" style="margin-bottom:10px">${A(p.lv.map(l=>PLV[l]).join("، ")+" · "+nDA(p.d)+" · "+p.freq)}</div>
+  <div class="card shi"><p dir="rtl" style="margin:0 0 8px;line-height:1.7">${p.desc}</p><p class="small mute" dir="rtl" style="margin:0 0 4px">👤 ${p.who}</p><p class="small mute" dir="rtl" style="margin:0">📅 ${p.sch}</p></div>
+  ${p.days.map((k,i)=>{const [t,ex]=PDAY[k];return`<div class="card shi pday"><h3><bdi dir="ltr">D${i+1} · ${esc(t)}</bdi> <span class="small mute">${A("نحو "+pMin(k)+" دقيقة")}</span></h3>${ex.map(e=>`<button class="pex" data-act="info" data-n="${esc(e.n)}"><span class="pth">${thumb(e.n,1)}</span><span class="sp">${esc(dnm(e.n))}</span><bdi dir="ltr" class="prr">${e.s} × ${e.lo}–${e.hi}</bdi></button>`).join("")}</div>`}).join("")}
+  <div class="card shi"><h3>${A("الجولات الأسبوعية لكل عضلة")}</h3><div class="pmus">${Object.entries(sets).sort((a,b)=>b[1]-a[1]).map(([m,n])=>`<span><bdi dir="ltr">${esc(m)} ${n}</bdi></span>`).join("")}</div></div>
+  <div class="card shi"><h3>${A("كيف تتقدّم")}</h3><ul class="shf" dir="rtl"><li><span>1️⃣</span><span>ابدأ في الأسبوع الأول بوزن تستطيع أن تكمل به كل التكرارات مع بقاء تكرارين أو ثلاثة في مخزونك.</span></li><li><span>2️⃣</span><span>إذا وصلت إلى الحد الأعلى من التكرارات في كل الجولات، زِد الوزن قليلًا في المرة التالية (2.5 إلى 5 kg). التطبيق ينبّهك بذلك تلقائيًا.</span></li><li><span>3️⃣</span><span>كل 6 إلى 8 أسابيع خفّف التمرين أسبوعًا واحدًا (Deload) لتتعافى.</span></li><li><span>🔁</span><span>إذا لم يتوفر جهاز في ناديك، استبدله من صفحة الروتين بزر «استبدال».</span></li></ul></div>
+  <label class="li" style="border:0"><input type="checkbox" id="pgoal" checked><span class="t">${A(`اجعل هدفي الأسبوعي ${p.d} أيام`)}</span></label>
+  <button class="btn big p" data-act="padd" data-id="${p.id}" style="width:100%;margin-top:6px">${A(`أضف ${p.days.length===2?"الروتينين":p.days.length+" روتينات"} إلى روتيناتي`)}</button>
+  <p class="small mute" dir="rtl" style="margin-top:8px">تُضاف الروتينات إلى جانب روتيناتك الحالية دون حذف أي شيء، ويمكنك تعديلها أو حذفها في أي وقت.</p>`,{full:true});
+}
+function progAdd(id){const p=PROGS.find(x=>x.id===id);if(!p)return;
+  const cols=["#3F7CEB","#E8553A","#22A06B","#8B5CF6","#E2A400","#06B6D4"];
+  let o=Math.max(-1,...Object.values(S.routines||{}).map(r=>r.order??-1))+1;
+  p.days.forEach((k,i)=>{const [t,ex]=PDAY[k];const id2=uid();const r={title:`D${i+1} · ${t}`,order:o++,color:cols[i%cols.length],prog:p.id,exercises:ex.map(e=>({name:e.n,rest:e.rest,sets:Array.from({length:e.s},()=>({w:"",r:"",lo:e.lo,hi:e.hi}))}))};S.routines[id2]=r;put("routines/"+id2,clone(r))});
+  const g=document.getElementById("pgoal");if(g&&g.checked){S.settings.goal=p.d;put("meta/settings",clone(S.settings))}
+  closeSheet();closeSheet();toast(`تمت إضافة ${p.n} إلى روتيناتك`);nav("#train");render()}
+function progSci(){sheet(head("على ماذا بُنيت؟")+`<div class="card shi"><ul class="shf" dir="rtl">
+  <li><span>📈</span><span><b>عدد مرات تمرين العضلة:</b> وجدت مراجعة علمية جمعت نتائج دراسات كثيرة (Schoenfeld وزملاؤه، 2016) أن تمرين العضلة مرتين في الأسبوع يبني عضلًا أكثر من مرة واحدة، عند تساوي عدد الجولات. لذلك معظم البرامج هنا تمرّن كل عضلة مرتين.</span></li>
+  <li><span>🔢</span><span><b>عدد الجولات:</b> كلما زادت الجولات الأسبوعية للعضلة زاد النمو حتى حدٍّ معين، و10 جولات أو أكثر في الأسبوع لكل عضلة نقطة بداية جيدة (Schoenfeld وزملاؤه، 2017).</span></li>
+  <li><span>🎯</span><span><b>التكرارات:</b> بناء العضل يحدث في مدى واسع من التكرارات إذا اقتربت من التعب في آخر الجولة. نستخدم 6 إلى 10 للتمارين المركّبة الثقيلة، و10 إلى 15 لتمارين العزل.</span></li>
+  <li><span>⏱️</span><span><b>الراحة:</b> راحة أطول (2 إلى 3 دقائق) في التمارين المركّبة تحافظ على قوتك وعدد تكراراتك، وراحة أقصر (1 إلى 1.5 دقيقة) تكفي لتمارين العزل.</span></li>
+  <li><span>🧑‍🎓</span><span><b>للمبتدئ:</b> توصي إرشادات الكلية الأمريكية للطب الرياضي (ACSM) بتمرين الجسم كاملًا 2 إلى 3 أيام في الأسبوع في البداية، ثم زيادة الأيام مع التقدم.</span></li>
+  </ul></div><p class="small mute" dir="rtl">هذه البرامج إرشادية للأشخاص الأصحاء. إذا كانت لديك إصابة أو حالة صحية فاستشر مختصًا قبل البدء.</p>`)}
+/* ---------- easy mode ---------- */
+function ezCur(a){const A=a.exercises;if(a.ez==null||a.ez>=A.length||a.ez<0){const k=A.findIndex(e=>e.sets.some(s=>!s.done));a.ez=k<0?Math.max(0,A.length-1):k}return a.ez}
+function ezDef(ex,j){const s=ex.sets[j],p=prevSets(ex.name)[j];let lastW="";for(let k=j-1;k>=0;k--)if(ex.sets[k].done&&ex.sets[k].w!==""){lastW=ex.sets[k].w;break}
+  const w=s.w!==""?s.w:lastW!==""?lastW:phW(s,p);const r=s.r!==""?s.r:String(phR(s,p)).split("-")[0];return{w:String(w??""),r:String(r??"")}}
+function vEasy(a){const A=a.exercises;if(!A.length)return"";const c=ezCur(a),ex=A[c],cardio=isCardio(ex.name);
+  const allDone=A.every(e=>e.sets.length&&e.sets.every(s=>s.done));
+  let j=a.ezj!=null&&a.ezj<ex.sets.length?a.ezj:ex.sets.findIndex(s=>!s.done);const exDone=j<0;if(exDone)j=ex.sets.length-1;
+  const s=ex.sets[j]||{},d=ezDef(ex,j),editing=s.done&&a.ezj!=null;const tgt=s.lo?`${s.lo}–${s.hi}`:s.tr!=null?String(s.tr):"";
+  return`<div class="ez">
+  <div class="fnav"><button class="btn" data-act="ez-nav" data-d="-1" ${c<=0?"disabled":""}>‹ ${AR("السابق")}</button><b>${c+1} / ${A.length}</b><button class="btn" data-act="ez-nav" data-d="1" ${c>=A.length-1?"disabled":""}>${AR("التالي")} ›</button></div>
+  <div class="card ezc"><div class="ezh"><button class="thumb" data-act="info" data-n="${esc(ex.name)}">${thumb(ex.name)}</button><div class="sp"><b>${esc(dnm(ex.name))}</b><span class="small mute">${exDone&&!editing?AR("✅ أنهيت هذا التمرين"):AR(`الجولة ${j+1} من ${ex.sets.length}`)+(tgt?` · ${AR("الهدف")} <bdi dir="ltr">${tgt}</bdi>`:"")}</span></div></div>
+  ${exDone&&!editing?`<button class="btn big p ezok" data-act="ez-next" ${c>=A.length-1&&!allDone?"":""}>${allDone?AR("🎉 أنهيت كل التمارين"):AR("التمرين التالي ›")}</button>`:`
+  <div class="ezin"><div><span class="lbl">${cardio?"km":"kg"}</span><div class="ezst"><button data-act="ez-step" data-f="w" data-d="-1">−</button><input id="ezw" inputmode="decimal" value="${esc(d.w)}" placeholder="0"><button data-act="ez-step" data-f="w" data-d="1">+</button></div></div>
+  <div><span class="lbl">${cardio?AR("دقيقة"):AR("التكرارات")}</span><div class="ezst"><button data-act="ez-step" data-f="r" data-d="-1">−</button><input id="ezr" inputmode="numeric" value="${esc(d.r)}" placeholder="0"><button data-act="ez-step" data-f="r" data-d="1">+</button></div></div></div>
+  <button class="btn big p ezok" data-act="ez-ok" data-j="${j}">${editing?AR("حفظ التعديل"):"✓ "+AR("تمّت الجولة")}</button>`}
+  <div class="ezsets">${ex.sets.map((x,k)=>`<button class="${x.done?"d":""}${k===j&&!(exDone&&!editing)?" cur":""}" data-act="ez-set" data-j="${k}"><b>${k+1}</b><bdi dir="ltr">${x.done?esc(fw(num(x.w))+" × "+num(x.r)):"–"}</bdi></button>`).join("")}<button data-act="ez-add" aria-label="Add set">+</button></div></div>
+  ${allDone?`<button class="btn big p" data-act="finish" style="width:100%;margin-top:12px">${AR("إنهاء التمرين")}</button>`:""}
+  <button class="btn ghost" data-act="easy" style="width:100%;margin-top:12px">${AR("عرض التفاصيل الكاملة")}</button></div>`}
+function ezOk(j){const a=S.active,c=ezCur(a),ex=a.exercises[c],s=ex.sets[j];if(!s)return;
+  const w=($("#ezw")?.value||"").trim(),r=($("#ezr")?.value||"").trim();if(w===""&&r===""){toast("أدخل الوزن والتكرارات أولًا");return}
+  const was=s.done;s.w=w;s.r=r;s.done=true;a.ezj=null;if(a.pat)resumeW();
+  if(!was){const ce=e1(num(s.w),num(s.r));if(ce>0&&!isCardio(ex.name)){let best=0;for(const h2 of idx()[ex.name]||[])for(const x of h2.sets)best=Math.max(best,e1(num(x.w),num(x.r)));for(const [k2,x] of ex.sets.entries())if(k2!==j&&x.done)best=Math.max(best,e1(num(x.w),num(x.r)));if(best>0&&ce>best+.05){confetti();toast("🏆 رقم قياسي جديد! "+LT(fw(num(s.w))+" kg × "+num(s.r)))}}
+    const nd=ex.sets[j+1];if(nd&&nd.t==="d"&&!nd.done){stopTimer();toast("Drop set: خفّف الوزن وتابع مباشرة")}else startTimer(ex.rest??S.settings.rest)}
+  saveActive();render();setTimeout(allDoneCheck,700)}
+
 const APPURL="https://bohasan88.github.io/tamreeni/";
 const SHTXT=`💪 تمريني: تطبيق مجاني لتسجيل تمارين الجيم، بالعربية.
 
@@ -2379,6 +2494,7 @@ function settings(){
   <label class="lbl" for="sr">${A("مدة الراحة الافتراضية بين الجولات")}</label><select id="sr">${[30,45,60,75,90,120,150,180,240,300].map(s=>`<option value="${s}" ${st.rest===s?"selected":""}>${clk(s)}</option>`).join("")}</select>
   <label class="lbl" for="sg">${A("الهدف الأسبوعي (أيام التدريب)")}</label><select id="sg">${[2,3,4,5,6,7].map(s=>`<option ${st.goal===s?"selected":""}>${s}</option>`).join("")}</select>
   <label class="li"><input type="checkbox" id="sv" ${st.vib!==false?"checked":""}><span class="t">${A("الاهتزاز عند انتهاء الراحة")}</span></label>
+  <label class="li"><input type="checkbox" id="sez" ${st.easy?"checked":""}><span class="t">${A("الوضع السهل أثناء التمرين")}<br><span class="small mute">${A("جولة واحدة في كل مرة، بأزرار كبيرة ودون تفاصيل. يمكنك تبديله من زر ⚡ أعلى شاشة التمرين.")}</span></span></label>
   <p class="small mute" dir="rtl">${mode==="cloud"?"سجلك محفوظ في حسابك على Claude، ويظهر على أي جهاز تفتح منه هذه الصفحة.":"سجلك محفوظ حاليًا في هذا المتصفح فقط."}</p>
   <h3 style="margin-top:22px">${A("المظهر")}</h3>
   <label class="lbl" for="sth">${A("السمة")}</label><select id="sth"><option value="">تلقائي (حسب إعداد الهاتف)</option><option value="dark" ${st.theme==="dark"?"selected":""}>داكن</option><option value="light" ${st.theme==="light"?"selected":""}>فاتح</option></select>
@@ -2390,8 +2506,8 @@ function settings(){
   <div class="row" style="margin-top:8px"><button class="btn" id="bcopy">${A("نسخ البيانات")}</button><button class="btn" id="bimp">${A("استعادة من النص الملصق")}</button></div>
   <div class="row" style="margin-top:8px"><button class="btn" id="bfile">${A("حفظ ملف نسخة احتياطية")}</button><button class="btn" id="bopen">${A("فتح ملف نسخة احتياطية")}</button></div><input type="file" id="bfin" accept=".json,application/json,text/plain" hidden>
   <p class="small mute ar" dir="rtl">لنقل سجلاتك إلى نسخة أخرى من التطبيق: احفظ ملف النسخة الاحتياطية هنا، ثم افتحه من المكان نفسه في النسخة الأخرى.</p><div class="about">${LOGO(60)}<div><b>تمريني</b><span class="tm">TAMREENI</span><span class="small mute">دليلك للتمرين وسجل أرقامك · v2026.12</span></div></div>`);
-  const saveS=()=>{st.rest=+el.querySelector("#sr").value;st.goal=+el.querySelector("#sg").value;st.sound=false;st.vib=el.querySelector("#sv").checked;put("meta/settings",clone(st))};
-  el.addEventListener("change",e=>{if(["sr","sg","sv"].includes(e.target.id)){saveS();if(view==="home")render()}if(e.target.id==="sth"){st.theme=e.target.value;put("meta/settings",clone(st));applyTheme()}});
+  const saveS=()=>{st.rest=+el.querySelector("#sr").value;st.goal=+el.querySelector("#sg").value;st.sound=false;st.vib=el.querySelector("#sv").checked;st.easy=el.querySelector("#sez").checked;put("meta/settings",clone(st))};
+  el.addEventListener("change",e=>{if(["sr","sg","sv","sez"].includes(e.target.id)){saveS();if(view==="home")render()}if(e.target.id==="sth"){st.theme=e.target.value;put("meta/settings",clone(st));applyTheme()}});
   el.addEventListener("click",e=>{const b=e.target.closest("[data-acc]");if(!b)return;st.acc=b.dataset.acc;put("meta/settings",clone(st));applyTheme();el.querySelectorAll("[data-acc]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
   el.querySelector("#credits").onclick=()=>sheet(head("مصادر الصور")+`<div class="list">${Object.entries(PHOTOS).filter(([k,c])=>!c.nf).map(([k,c])=>`<div class="li"><span class="mini">${c.sp!=null?spr(c.sp):`<img src="img/s/${esc(k)}.jpg" alt="" loading="lazy">`}</span><span class="sp small">${esc(c.t)}<br><span class="s">${credit(c)}</span></span></div>`).join("")}</div>`);
   const bkText=()=>JSON.stringify({app:"liftlog",v:1,workouts:S.workouts,routines:S.routines,custom:S.custom,edits:S.edits,settings:S.settings});
@@ -2480,6 +2596,18 @@ document.addEventListener("click",e=>{
   case"rt-name":rtName();break;
   case"add-ex":picker(ns=>{S.active.exercises.push(...exFromNames(ns));saveActive();render()});break;
   case"hrest":{const x=document.activeElement;if(x&&x.blur)x.blur();break}
+  case"programs":programs();break;
+  case"pf":{const k=b.dataset.k;PF[k]=k==="d"?+b.dataset.v:b.dataset.v;progRefresh();break}
+  case"pv":progView(b.dataset.id);break;
+  case"padd":progAdd(b.dataset.id);break;
+  case"psci":progSci();break;
+  case"easy":{S.settings.easy=!S.settings.easy;put("meta/settings",clone(S.settings));if(S.active){S.active.ez=null;S.active.ezj=null}render();scrollTo(0,0);toast(S.settings.easy?"الوضع السهل: جولة واحدة في كل مرة":"العرض الكامل");break}
+  case"ez-nav":{const a=S.active,k=ezCur(a)+(+b.dataset.d);a.ez=Math.max(0,Math.min(a.exercises.length-1,k));a.ezj=null;saveActive();render();scrollTo(0,0);break}
+  case"ez-next":{const a=S.active,A=a.exercises;const n=A.findIndex(e=>e.sets.some(s=>!s.done));if(n>=0){a.ez=n;a.ezj=null;saveActive();render();scrollTo(0,0)}else finishSheet();break}
+  case"ez-step":{const f=b.dataset.f,inp=$(f==="w"?"#ezw":"#ezr");if(!inp)break;const st=f==="w"?(isCardio(S.active.exercises[ezCur(S.active)].name)?0.5:2.5):1;let v=num(inp.value)||0;v=Math.max(0,Math.round((v+st*(+b.dataset.d))*100)/100);inp.value=String(v);break}
+  case"ez-ok":ezOk(+b.dataset.j);break;
+  case"ez-set":{const a=S.active,ex=a.exercises[ezCur(a)],j=+b.dataset.j;a.ezj=ex.sets[j].done?j:null;if(!ex.sets[j].done){const k=ex.sets.findIndex(s=>!s.done);if(k!==j){a.ezj=j}}saveActive();render();break}
+  case"ez-add":{const a=S.active,ex=a.exercises[ezCur(a)];const ls=ex.sets.at(-1);ex.sets.push(newSet(ls&&ls.t==="d"?{...ls,t:null}:ls));a.ezj=null;saveActive();render();break}
   case"shareapp":shareApp();break;
   case"sa-copy":copyTxt(APPURL).then(ok=>toast(ok?"تم نسخ الرابط":"تعذّر النسخ، انسخ الرابط يدويًا"));break;
   case"sa-share":(async()=>{try{if(navigator.share){await navigator.share({title:"تمريني",text:SHTXT,url:APPURL});return}}catch(e){if(e.name==="AbortError")return}const ok=await copyTxt(SHTXT+APPURL);toast(ok?"تم نسخ رسالة المشاركة، الصقها في أي محادثة":"تعذّر النسخ، انسخ الرابط يدويًا")})();break;
