@@ -164,6 +164,11 @@ tr.done .ck{background:var(--good);border-color:var(--good);color:#fff}tr.done .
 tr.done input{background:transparent;border-color:transparent}
 tr.done .n{color:var(--good)}
 .addset{width:100%;margin-top:6px}
+.shcta{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:var(--card2);border:1px solid var(--acc);border-radius:16px;padding:14px;margin:4px 0 6px}
+.shcta .ic{font-size:24px}.shcta .sp{display:flex;flex-direction:column;gap:2px}.shcta b{font-size:16px}.shcta .ar2{font-size:24px;color:var(--mute)}
+.shlink{background:var(--card2);border-radius:12px;padding:12px 14px;font-weight:600;font-size:15px;text-align:center;word-break:break-all}
+.shi{padding:14px 16px;margin-top:10px}.shi h3{margin:0 0 6px;font-size:16px}.shi ol{margin:0;padding-inline-start:20px;line-height:1.8;font-size:14px}
+.shf{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:14px;line-height:1.6}.shf li{display:flex;gap:10px}
 .setbtns{display:flex;gap:8px}.setbtns .addset{flex:1;min-width:0}
 .note{font-size:13px;color:var(--mute);margin:6px 0 0}
 /* rest */
@@ -352,6 +357,7 @@ b .bdg,h2 .bdg,.altn .bdg,li .bdg,.t .bdg{margin-inline-start:6px;vertical-align
 h2 .bdg{font-size:13px}
 .pgh h2,.shh h2{min-width:0;overflow-x:auto;overflow-y:hidden;text-overflow:clip;white-space:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x;overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 18px),transparent);padding-inline-end:18px}
 .pgh h2::-webkit-scrollbar,.shh h2::-webkit-scrollbar{display:none}
+.shh h2{line-height:1.45;padding-block:2px 6px}
 .lv{position:relative;display:block;width:100%;height:100%}
 .lv>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff;pointer-events:none}
 .fbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
@@ -2321,6 +2327,29 @@ function plates(t0,b0){
     <p style="text-align:center;font-weight:600">${out.length?AR((bw?"على كل جانب: ":"الحمل: ")+LB(out.map(fw).join(" + ")+" kg")):AR("البار فقط")}</p>${side>0.01?`<p class="small mute" style="text-align:center">${AR(`لا يمكن تكوين ${LB(fw(Math.round(side*100)/100)+" kg")} لكل جانب بالأقراص القياسية.`)}</p>`:""}`};
   el.addEventListener("input",calc);el.addEventListener("change",e=>{if(e.target.id==="pbw"){S.settings.bar=+e.target.value;put("meta/settings",clone(S.settings))}calc()});calc();
 }
+const APPURL="https://bohasan88.github.io/tamreeni/";
+const SHTXT=`💪 تمريني: تطبيق مجاني لتسجيل تمارين الجيم، بالعربية.
+
+افتح الرابط ثم ثبّته على هاتفك:
+• آيفون: افتحه في Safari ← زر المشاركة (المربع والسهم) ← «إضافة إلى الشاشة الرئيسية».
+• أندرويد: افتحه في Chrome ← النقاط الثلاث ⋮ ← «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».
+
+`;
+async function copyTxt(t){try{await navigator.clipboard.writeText(t);return true}catch(e){try{const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.append(a);a.select();const ok=document.execCommand("copy");a.remove();return ok}catch(e2){return false}}}
+function shareApp(){
+  const st=(t,steps)=>`<div class="card shi"><h3>${A(t)}</h3><ol dir="rtl">${steps.map(s=>`<li>${s}</li>`).join("")}</ol></div>`;
+  const ft=[["📚","مكتبة كبيرة من التمارين والأجهزة بصورها، مع شرح بالعربية للأداء والنصائح."],["📋","روتينات جاهزة تبدأ تمرينك منها بلمسة واحدة."],["⏱️","تسجيل الجولات والأوزان والتكرارات، مع مؤقت راحة وتنبيه عند انتهائه."],["📅","سجل وتقويم لكل تمارينك، وتفاصيل كل يوم بلمسة."],["📈","متابعة التقدم والأرقام القياسية لكل تمرين."],["📶","يعمل دون إنترنت بعد أول فتح."],["🔄","يتحدّث تلقائيًا بتمارين وميزات جديدة."],["🔒","مجاني، ودون حساب. بياناتك محفوظة على هاتفك فقط."]];
+  sheet(head("شارك التطبيق")+`
+  <p class="small mute" dir="rtl" style="margin:0 0 10px">أرسل هذا الرابط لأي شخص، ويعمل على الآيفون والأندرويد.</p>
+  <div class="shlink"><bdi dir="ltr">${APPURL}</bdi></div>
+  <div class="row" style="gap:8px;margin-top:10px"><button class="btn big p sp" data-act="sa-share">📤 ${A("مشاركة")}</button><button class="btn big ghost sp" data-act="sa-copy">🔗 ${A("نسخ الرابط")}</button></div>
+  <h3 style="margin-top:22px">${A("طريقة التثبيت")}</h3>
+  ${st("📱 آيفون وآيباد",["افتح الرابط في متصفح <b>Safari</b> (لا يظهر خيار التثبيت في المتصفحات الأخرى على الآيفون).","اضغط زر <b>المشاركة</b> (المربع والسهم للأعلى) أسفل الشاشة.","اختر <b>«إضافة إلى الشاشة الرئيسية»</b> ثم <b>«إضافة»</b>.","افتح التطبيق من أيقونته على الشاشة الرئيسية، لا من Safari."])}
+  ${st("🤖 أندرويد",["افتح الرابط في متصفح <b>Chrome</b>.","اضغط <b>«تثبيت»</b> إذا ظهر لك شريط التثبيت، أو اضغط النقاط الثلاث <b>⋮</b> أعلى الشاشة.","اختر <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.","افتح التطبيق من أيقونته مثل أي تطبيق."])}
+  <h3 style="margin-top:22px">${A("مميزات التطبيق")}</h3>
+  <div class="card shi"><ul class="shf" dir="rtl">${ft.map(([i,t])=>`<li><span>${i}</span><span>${t}</span></li>`).join("")}</ul></div>
+  <p class="small mute" dir="rtl" style="margin-top:10px">تنبيه: إذا حُذف التطبيق من الهاتف تُحذف بياناته معه، فاحفظ نسخة احتياطية من الإعدادات بين حين وآخر.</p>`,{full:true});
+}
 let OFF={done:0,tot:0,ok:false};
 const offTxt=()=>!("serviceWorker" in navigator)||location.protocol==="file:"?"النسخة المحفوظة دون إنترنت غير متاحة في هذا المتصفح.":OFF.ok?"كل الملفات محفوظة على هذا الهاتف، ويعمل التطبيق دون إنترنت.":OFF.tot?`جارٍ الحفظ للعمل دون إنترنت: ${OFF.done} / ${OFF.tot} ملف…`:"جارٍ تجهيز النسخة المحفوظة…";
 async function offlineSync(){
@@ -2346,6 +2375,7 @@ if(!window.claude&&"serviceWorker" in navigator&&location.protocol!=="file:"){na
 function settings(){
   const st=S.settings;
   const el=sheet(head("الإعدادات")+`
+  <button class="shcta" data-act="shareapp"><span class="ic">📤</span><span class="sp"><b>${A("شارك التطبيق")}</b><span class="small mute">${A("أرسل الرابط لأصدقائك مع طريقة التثبيت")}</span></span><span class="ar2">›</span></button>
   <label class="lbl" for="sr">${A("مدة الراحة الافتراضية بين الجولات")}</label><select id="sr">${[30,45,60,75,90,120,150,180,240,300].map(s=>`<option value="${s}" ${st.rest===s?"selected":""}>${clk(s)}</option>`).join("")}</select>
   <label class="lbl" for="sg">${A("الهدف الأسبوعي (أيام التدريب)")}</label><select id="sg">${[2,3,4,5,6,7].map(s=>`<option ${st.goal===s?"selected":""}>${s}</option>`).join("")}</select>
   <label class="li"><input type="checkbox" id="sv" ${st.vib!==false?"checked":""}><span class="t">${A("الاهتزاز عند انتهاء الراحة")}</span></label>
@@ -2450,6 +2480,9 @@ document.addEventListener("click",e=>{
   case"rt-name":rtName();break;
   case"add-ex":picker(ns=>{S.active.exercises.push(...exFromNames(ns));saveActive();render()});break;
   case"hrest":{const x=document.activeElement;if(x&&x.blur)x.blur();break}
+  case"shareapp":shareApp();break;
+  case"sa-copy":copyTxt(APPURL).then(ok=>toast(ok?"تم نسخ الرابط":"تعذّر النسخ، انسخ الرابط يدويًا"));break;
+  case"sa-share":(async()=>{try{if(navigator.share){await navigator.share({title:"تمريني",text:SHTXT,url:APPURL});return}}catch(e){if(e.name==="AbortError")return}const ok=await copyTxt(SHTXT+APPURL);toast(ok?"تم نسخ رسالة المشاركة، الصقها في أي محادثة":"تعذّر النسخ، انسخ الرابط يدويًا")})();break;
   case"fillw":{const ex=S.active.exercises[i],rows=[...card.querySelectorAll("tbody tr")];
     const val=j=>{const x=rows[j]&&rows[j].querySelector(".wi");return String((x?x.value:ex.sets[j].w)??"").trim()};
     let src=-1;for(let j=ex.sets.length-1;j>=0;j--)if(ex.sets[j].done&&val(j)!==""){src=j;break}
