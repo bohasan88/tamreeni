@@ -174,7 +174,7 @@ tr.done .n{color:var(--good)}
 .pfr{display:flex;flex-wrap:wrap;gap:8px}.pfc.on{background:var(--acc);border-color:var(--acc);color:#fff}
 .plist{display:grid;gap:10px;margin-top:16px}.pcard{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:start;padding:14px 16px;width:100%}.pcard.rec{border:2px solid var(--acc)}.prec{font-size:12px;font-weight:700;color:var(--acc2)}.pn{font:700 22px "Barlow Condensed",sans-serif}.par{font-size:14px}.pmeta{font-size:12px;color:var(--mute)}
 .pday h3{display:flex;justify-content:space-between;align-items:center;gap:8px}.pex{display:flex;align-items:center;gap:10px;width:100%;padding:6px 0;border-bottom:1px solid var(--line);text-align:start}.pex:last-child{border:0}.pth{width:42px;height:42px;flex:none;border-radius:10px;overflow:hidden;background:#fff}.pth img{width:100%;height:100%;object-fit:cover}.pex .sp{font-size:14px;font-weight:600}.pex .prr{font-size:13px;color:var(--mute);white-space:nowrap}
-.pmus{display:flex;flex-wrap:wrap;gap:6px}.pmus span{background:var(--card2);border-radius:99px;padding:4px 10px;font-size:12px}
+.ezfill{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin:10px 0 0}.pmus{display:flex;flex-wrap:wrap;gap:6px}.pmus span{background:var(--card2);border-radius:99px;padding:4px 10px;font-size:12px}
 .shcta{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:var(--card2);border:1px solid var(--acc);border-radius:16px;padding:14px;margin:4px 0 6px}
 .shcta .ic{font-size:24px}.shcta .sp{display:flex;flex-direction:column;gap:2px}.shcta b{font-size:16px}.shcta .ar2{font-size:24px;color:var(--mute)}
 .shlink{background:var(--card2);border-radius:12px;padding:12px 14px;font-weight:600;font-size:15px;text-align:center;word-break:break-all}
@@ -2475,10 +2475,15 @@ function vEasy(a){const A=a.exercises;if(!A.length)return"";const c=ezCur(a),ex=
   ${exDone&&!editing?`<button class="btn big p ezok" data-act="ez-next" ${c>=A.length-1&&!allDone?"":""}>${allDone?AR("🎉 أنهيت كل التمارين"):AR("التمرين التالي ›")}</button>`:`
   <div class="ezin"><div><span class="lbl">${cardio?"km":"kg"}</span><div class="ezst"><button data-act="ez-step" data-f="w" data-d="-1">−</button><input id="ezw" inputmode="decimal" value="${esc(d.w)}" placeholder="0"><button data-act="ez-step" data-f="w" data-d="1">+</button></div></div>
   <div><span class="lbl">${cardio?AR("دقيقة"):AR("التكرارات")}</span><div class="ezst"><button data-act="ez-step" data-f="r" data-d="-1">−</button><input id="ezr" inputmode="numeric" value="${esc(d.r)}" placeholder="0"><button data-act="ez-step" data-f="r" data-d="1">+</button></div></div></div>
+  ${cardio?"":`<button class="btn sm ezfill" data-act="ez-fill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg> ${AR("تعميم الوزن")}</button>`}
   <button class="btn big p ezok" data-act="ez-ok" data-j="${j}">${editing?AR("حفظ التعديل"):"✓ "+AR("تمّت الجولة")}</button>`}
   <div class="ezsets">${ex.sets.map((x,k)=>`<button class="${x.done?"d":""}${k===j&&!(exDone&&!editing)?" cur":""}" data-act="ez-set" data-j="${k}"><b>${k+1}</b><bdi dir="ltr">${x.done?esc(fw(num(x.w))+" × "+num(x.r)):"–"}</bdi></button>`).join("")}<button data-act="ez-add" aria-label="Add set">+</button></div></div>
   ${allDone?`<button class="btn big p" data-act="finish" style="width:100%;margin-top:12px">${AR("إنهاء التمرين")}</button>`:""}
   <button class="btn ghost" data-act="easy" style="width:100%;margin-top:12px">${AR("عرض التفاصيل الكاملة")}</button></div>`}
+function ezFill(){const a=S.active,ex=a.exercises[ezCur(a)];const w=($("#ezw")?.value||"").trim();
+  if(w===""){toast("اكتب الوزن أولًا");return}let n=0;
+  ex.sets.forEach(s=>{if(s.done||s.t==="d")return;if(String(s.w)!==w){s.w=w;n++}});
+  saveActive();toast(n?`تم تعميم ${LT(w+" kg")} على الجولات المتبقية`:"الجولات المتبقية بالوزن نفسه")}
 function ezOk(j){const a=S.active,c=ezCur(a),ex=a.exercises[c],s=ex.sets[j];if(!s)return;
   const w=($("#ezw")?.value||"").trim(),r=($("#ezr")?.value||"").trim();if(w===""&&r===""){toast("أدخل الوزن والتكرارات أولًا");return}
   const was=s.done;s.w=w;s.r=r;s.done=true;a.ezj=null;if(a.pat)resumeW();
@@ -2650,7 +2655,7 @@ document.addEventListener("click",e=>{
   case"ez-nav":{const a=S.active,k=ezCur(a)+(+b.dataset.d);a.ez=Math.max(0,Math.min(a.exercises.length-1,k));a.ezj=null;saveActive();render();scrollTo(0,0);break}
   case"ez-next":{const a=S.active,A=a.exercises;const n=A.findIndex(e=>e.sets.some(s=>!s.done));if(n>=0){a.ez=n;a.ezj=null;saveActive();render();scrollTo(0,0)}else finishSheet();break}
   case"ez-step":{const f=b.dataset.f,inp=$(f==="w"?"#ezw":"#ezr");if(!inp)break;const st=f==="w"?(isCardio(S.active.exercises[ezCur(S.active)].name)?0.5:2.5):1;let v=num(inp.value)||0;v=Math.max(0,Math.round((v+st*(+b.dataset.d))*100)/100);inp.value=String(v);break}
-  case"ez-ok":ezOk(+b.dataset.j);break;
+  case"ez-ok":ezOk(+b.dataset.j);break;case"ez-fill":ezFill();break;
   case"ez-set":{const a=S.active,ex=a.exercises[ezCur(a)],j=+b.dataset.j;a.ezj=ex.sets[j].done?j:null;if(!ex.sets[j].done){const k=ex.sets.findIndex(s=>!s.done);if(k!==j){a.ezj=j}}saveActive();render();break}
   case"ez-add":{const a=S.active,ex=a.exercises[ezCur(a)];const ls=ex.sets.at(-1);ex.sets.push(newSet(ls&&ls.t==="d"?{...ls,t:null}:ls));a.ezj=null;saveActive();render();break}
   case"shareapp":shareApp();break;
