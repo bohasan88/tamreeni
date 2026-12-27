@@ -2421,7 +2421,6 @@ function progList(){
   const mx=PF.lv&&PF.d?PMAXD[PF.lv]:null,warn=mx&&(PF.d>mx[1]||PF.d<mx[0])?mx[2]:"";
   const grp=PF.lv?[PF.lv]:["n","b","i","a"];
   return head("برامج جاهزة")+`<p class="small mute" dir="rtl" style="margin:0 0 10px">جداول مبنية على الأبحاث العلمية وتوصيات المختصين، ومصمَّمة للمتدرّب الطبيعي (بدون منشطات). لكل مستوى برامجه وتمارينه الخاصة. اختر مستواك وعدد أيامك، ثم أضف البرنامج إلى روتيناتك بلمسة واحدة.</p>
-  <button class="card quick pnew" data-act="pguide"><span class="ic" style="font-size:22px">🧭</span><span class="sp"><b>${AR("جديد في النادي؟ ابدأ من هنا")}</b><br><span class="small mute">${AR("دليل مبسّط لأول أسابيعك: ماذا تفعل خطوة بخطوة")}</span></span></button>
   <div class="lblr"><span class="lbl">${A("مستواك")}</span><button class="lnk" data-act="plvl">${A("ما مستواي؟")}</button></div><div class="pfr">${ch("lv","","الكل")}${["n","b","i","a"].map(l=>ch("lv",l,PLV[l])).join("")}</div>
   <span class="lbl">${A("أيام التمرين في الأسبوع")}</span><div class="pfr">${ch("d",0,"الكل")}${[2,3,4,5,6].map(d=>ch("d",d,`<bdi dir="ltr">${d}</bdi>`)).join("")}</div>
   ${warn?`<p class="small" dir="rtl" style="color:var(--acc2);margin:10px 0 0">💡 ${warn}</p>`:""}
@@ -2432,27 +2431,10 @@ let PEL=null;
 function programs(){PEL=sheet(progList(),{full:true})}
 function progRefresh(){if(!PEL||!PEL.isConnected)return;const sc=PEL.scrollTop;PEL.innerHTML='<div class="grab"></div>'+progList();PEL.scrollTop=sc}
 function progLevels(){sheet(head("ما مستواي؟")+["n","b","i","a"].map(l=>`<div class="card shi"><h3>${A(PLV[l])}</h3><p dir="rtl" style="margin:0 0 6px;line-height:1.7">${PLD[l]}</p><p class="small mute" dir="rtl" style="margin:0">🏋️ ${PRULE[l]}</p></div>`).join("")+`<p class="small mute" dir="rtl">المستوى يُقاس بإتقانك للحركات وسرعة تقدّمك، لا بعدد الشهور. إذا كنت محتارًا بين مستويين فابدأ بالأسهل، وانتقل للأعلى عندما يصبح سهلًا عليك.</p>`)}
-function progGuide(){sheet(head("دليلك في النادي")+`<div class="card shi"><h3>${A("قبل أن تبدأ")}</h3><ul class="shf" dir="rtl">
-  <li><span>🗓️</span><span>اختر برنامج «بداية آمنة» (يومان أو 3 أيام) وأضفه إلى روتيناتك، ثم اضغط «ابدأ» في كل زيارة.</span></li>
-  <li><span>👟</span><span>البس حذاءً رياضيًا مريحًا، وخذ ماءً ومنشفة.</span></li>
-  <li><span>🔥</span><span>إحماء 5 إلى 10 دقائق: مشي سريع أو دراجة ثابتة حتى يدفأ جسمك.</span></li></ul></div>
-  <div class="card shi"><h3>${A("على كل جهاز")}</h3><ul class="shf" dir="rtl">
-  <li><span>🪑</span><span>اضبط المقعد أولًا: معظم الأجهزة عليها ملصق يوضح الوضعية. اضغط على صورة التمرين في التطبيق لترى الشرح والحركة.</span></li>
-  <li><span>⚖️</span><span>ابدأ بوزن خفيف جدًا في أول أسبوع. الوزن الصحيح: تكمل 12 إلى 15 تكرارًا وتشعر أنك تستطيع 3 أو 4 تكرارات أخرى.</span></li>
-  <li><span>🐢</span><span>تحرّك ببطء وتحكّم: ثانيتان تقريبًا في كل اتجاه، دون رمي الوزن أو الاستعانة بالاندفاع.</span></li>
-  <li><span>🌬️</span><span>لا تحبس نَفَسك: أخرج النفَس مع الجهد، وخذه عند الرجوع.</span></li>
-  <li><span>⏱️</span><span>استرح بين الجولات، ومؤقت الراحة في التطبيق يبدأ تلقائيًا بعد كل جولة.</span></li></ul></div>
-  <div class="card shi"><h3>${A("بعد التمرين")}</h3><ul class="shf" dir="rtl">
-  <li><span>😣</span><span>الألم الخفيف في العضلات بعد يوم أو يومين طبيعي في البداية ويخفّ مع الوقت. أما الألم الحاد في المفاصل فتوقّف عن التمرين المسبب له.</span></li>
-  <li><span>📈</span><span>إذا أكملت 15 تكرارًا في الجولتين بسهولة، زِد الوزن درجة واحدة في المرة القادمة. التطبيق يذكّرك بذلك تلقائيًا.</span></li>
-  <li><span>🍽️</span><span>النوم 7 ساعات أو أكثر، وتناول البروتين في وجباتك؛ هما نصف النتيجة.</span></li></ul></div>
-  <div class="card shi"><h3>${A("متى أنتقل للمستوى التالي؟")}</h3><p dir="rtl" style="margin:0;line-height:1.7">عندما تحفظ أجهزة البرنامج وتؤديها بثقة وبطريقة صحيحة، ولا تحتاج إلى مراجعة الشرح، انتقل إلى برامج «مبتدئ». الانتقال يعتمد على إتقانك لا على عدد الأسابيع.</p></div>
-  <button class="btn big p" data-act="pv" data-id="n3" style="width:100%">${A("اعرض برنامج «بداية آمنة»")}</button>`)}
 function progView(id){const p=PROGS.find(x=>x.id===id);if(!p)return;const sets=pSets(p);const uniq=[...new Set(p.days)];
   sheet(head(esc(p.n))+`<p class="par" style="margin:0 0 4px">${A(p.ar)}</p>
   <div class="pmeta" style="margin-bottom:10px">${pMeta(p)}</div>
   <div class="card shi"><p dir="rtl" style="margin:0 0 8px;line-height:1.7">${p.desc}</p><p class="small mute" dir="rtl" style="margin:0 0 4px">👤 ${p.who}</p><p class="small mute" dir="rtl" style="margin:0 0 4px">📅 ${p.sch}</p><p class="small mute" dir="rtl" style="margin:0">🏋️ ${PRULE[p.lv]}</p></div>
-  ${p.lv==="n"?`<button class="card quick" data-act="pguide" style="margin-bottom:10px"><span class="ic" style="font-size:22px">🧭</span><span class="sp"><b>${AR("اقرأ دليل البداية قبل أول تمرين")}</b></span></button>`:""}
   ${uniq.map((k,i)=>{const [t]=PDAY[k],ex=pEx(p,k);return`<div class="card shi pday"><h3><bdi dir="ltr">D${i+1} · ${esc(t)}</bdi> <span class="small mute">${A("نحو "+pMin(p,k)+" دقيقة")}</span></h3>${ex.map(e=>`<button class="pex" data-act="info" data-n="${esc(e.n)}"><span class="pth">${thumb(e.n,1)}</span><span class="sp">${esc(dnm(e.n))}</span><bdi dir="ltr" class="prr">${e.s} × ${e.lo}–${e.hi}</bdi></button>`).join("")}</div>`}).join("")}
   <div class="card shi"><h3>${A("الجولات الأسبوعية لكل عضلة")}</h3><div class="pmus">${Object.entries(sets).sort((a,b)=>b[1]-a[1]).map(([m,n])=>`<span><bdi dir="ltr">${esc(m)} ${n}</bdi></span>`).join("")}</div></div>
   <div class="card shi"><h3>${A("كيف تتقدّم")}</h3><ul class="shf" dir="rtl"><li><span>1️⃣</span><span>ابدأ بوزن تكمل به كل التكرارات مع بقاء ${p.lv==="n"?"3 إلى 4 تكرارات":"تكرارين أو ثلاثة"} في مخزونك.</span></li><li><span>2️⃣</span><span>إذا وصلت إلى الحد الأعلى من التكرارات في كل الجولات، زِد الوزن قليلًا في المرة التالية. التطبيق ينبّهك بذلك تلقائيًا.</span></li>${p.lv==="i"||p.lv==="a"?`<li><span>3️⃣</span><span>كل ${p.lv==="a"?"4 إلى 6":"6 إلى 8"} أسابيع خفّف التمرين أسبوعًا واحدًا (Deload) لتتعافى.</span></li>`:""}<li><span>🔁</span><span>إذا لم يتوفر جهاز في ناديك، استبدله من صفحة الروتين بزر «استبدال» بتمرين للعضلة نفسها.</span></li></ul></div>
@@ -2661,7 +2643,6 @@ document.addEventListener("click",e=>{
   case"pv":progView(b.dataset.id);break;
   case"padd":progAdd(b.dataset.id);break;
   case"psci":progSci();break;
-  case"pguide":progGuide();break;
   case"plvl":progLevels();break;
   case"easy":{S.settings.easy=!S.settings.easy;put("meta/settings",clone(S.settings));if(S.active){S.active.ez=null;S.active.ezj=null}render();scrollTo(0,0);toast(S.settings.easy?"الوضع السهل: جولة واحدة في كل مرة":"العرض الكامل");break}
   case"ez-nav":{const a=S.active,k=ezCur(a)+(+b.dataset.d);a.ez=Math.max(0,Math.min(a.exercises.length-1,k));a.ezj=null;saveActive();render();scrollTo(0,0);break}
