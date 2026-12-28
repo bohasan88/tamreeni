@@ -2609,8 +2609,8 @@ function ssPick(i){
 }
 function stypeMenu(i,j){
   const ex=S.active.exercises[i],s=ex.sets[j];
-  const el=sheet(head("نوع الجولة")+`<div class="list"><button class="li" data-t="" aria-pressed="${s.t!=="d"}"><span><span class="t">${AR("جولة عادية")}</span></span></button><button class="li" data-t="d" aria-pressed="${s.t==="d"}"><span><span class="t" style="color:#ffb020">D · Drop set</span><br><span class="s">${AR("تخفّف الوزن بعد الجولة السابقة وتتابع دون راحة")}</span></span></button></div>`);
-  el.addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;if(b.dataset.t)s.t="d";else delete s.t;closeSheet();saveActive();render()});
+  const el=sheet(head("نوع الجولة")+`<div class="list"><button class="li" data-t="" aria-pressed="${s.t!=="d"}"><span><span class="t">${AR("جولة عادية")}</span></span></button><button class="li" data-t="d" aria-pressed="${s.t==="d"}"><span><span class="t" style="color:#ffb020">D · Drop set</span><br><span class="s">${AR("تخفّف الوزن بعد الجولة السابقة وتتابع دون راحة")}</span></span></button></div>${ex.sets.length>1?`<button class="btn sdel" data-sdel="1" style="width:100%;margin-top:12px;color:#E5484D">🗑 ${AR(`حذف الجولة ${j+1}`)}</button>`:""}`);
+  el.addEventListener("click",e=>{if(e.target.closest("[data-sdel]")){ex.sets.splice(j,1);closeSheet();saveActive();render();toast(`تم حذف الجولة ${j+1}`);return}const b=e.target.closest("[data-t]");if(!b)return;if(b.dataset.t)s.t="d";else delete s.t;closeSheet();saveActive();render()});
 }
 function restMenu(i){
   const ex=S.active.exercises[i],cur=ex.rest??S.settings.rest;
